@@ -23,7 +23,7 @@
     <h1 class="sr-only">小晴笔顺 · 汉字笔顺查询</h1>
     <div class="workspace-head">
     <section class="lookup" aria-label="汉字检索">
-      <form id="search-form" role="search"><label for="query">查找汉字</label><div class="search-line"><span class="search-icon" aria-hidden="true">⌕</span><input id="query" type="search" autocomplete="off" enterkeyhint="search" placeholder="输入汉字，即时查看" maxlength="80"></div></form>
+      <form id="search-form" role="search"><label for="query">查找汉字</label><div class="search-line"><span class="search-icon" aria-hidden="true">⌕</span><input id="query" disabled type="search" autocomplete="off" enterkeyhint="search" placeholder="输入汉字，即时查看" maxlength="80"></div></form>
       <div class="quick-row"><span>试着查</span><div id="examples" class="chip-list"><button type="button" data-char="永">永</button><button type="button" data-char="好">好</button><button type="button" data-char="春">春</button><button type="button" data-char="书">书</button><button type="button" data-char="龙">龙</button></div><button id="random" class="random" type="button">随机一字 ↗</button></div>
       <div id="matches" class="matches" hidden><div class="matches-heading"><strong>选择一个字</strong><span id="matches-count"></span></div><div id="matches-list" class="matches-list"></div></div>
       <p id="search-message" class="search-message" role="status" aria-live="polite"></p>
@@ -41,5 +41,14 @@
     <section id="about" class="about"><div><p class="section-index">关于这份字帖</p><h2>字形有出处，<br>笔顺待核验。</h2></div><div class="about-copy"><p>逐笔图形来自 <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a> 与 <a href="https://github.com/parsimonhi/animCJK" target="_blank" rel="noopener">AnimCJK</a>，拼音和英文释义来自 Make Me a Hanzi 的字典。图形数据使用 <a href="./ARPHICPL.TXT">Arphic Public License</a>，字典数据使用 <a href="./LGPL.txt">LGPL v3 或更新版本</a>；完整转换记录见 <a href="./data-sources.html">数据来源说明</a>。</p><p><a href="https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/t20210318_520473.html" target="_blank" rel="noopener">GF 0023—2020《通用规范汉字笔顺规范》</a>收录 8105 字。本站有其中 7168 字的逐笔图形，仍缺 937 字；16 字的来源图形与规范笔画数不同，页面保留原图形顺序并展示规范编码。完整笔顺和字形仍待逐字核验。</p></div></section>
   </main>
   <footer><span>小晴笔顺 · Sunny Stroke</span><span>笔画图形：<a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a> / <a href="https://github.com/parsimonhi/animCJK" target="_blank" rel="noopener">AnimCJK</a> · <a href="./data-sources.html">来源与 APL 许可</a></span><a href="../">小晴笔顺介绍与手册</a></footer>
-</body>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("query");
+  if (window.HANZI_INDEX && input.value) {
+    input.disabled = false;
+  } else {
+    document.getElementById("search-message").textContent = "字库加载失败，请刷新页面重试。";
+  }
+});
+</script></body>
 </html>
